@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Key System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 600;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            outline: none;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        #validateBtn {
+            background-color: #667eea;
+            color: white;
+        }
+        
+        #validateBtn:hover {
+            background-color: #5a6fd8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        #getKeyBtn {
+            background-color: #764ba2;
+            color: white;
+        }
+        
+        #getKeyBtn:hover {
+            background-color: #6a4190;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #667eea;
+            text-align: left;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .result h3 {
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .result h3::before {
+            content: '✓';
+            background-color: #27ae60;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .code {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            word-break: break-all;
+            margin-top: 10px;
+            line-height: 1.5;
+            text-align: center;
+            border: 1px solid #444;
+        }
+        
+        .error {
+            color: #e74c3c;
+            margin-top: 10px;
+            font-weight: 500;
+            display: none;
+            animation: shake 0.5s ease;
+        }
+        
+        .success {
+            color: #27ae60;
+            margin-top: 10px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #777;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .key-info {
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+            border-left: 4px solid #667eea;
+        }
+        
+        .key-info h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .key-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .copy-btn {
+            background-color: #2d2d2d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .copy-btn:hover {
+            background-color: #444;
+            transform: translateY(-1px);
+        }
+        
+        .copied-message {
+            color: #27ae60;
+            font-size: 12px;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        .system-info {
+            background-color: #e8f5e8;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+            border-left: 4px solid #34a853;
+        }
+        
+        .system-info h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .system-info h3::before {
+            content: '🔑';
+        }
+        
+        .unlocked-content {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Premium Key System</h1>
+        <p class="subtitle">Enter the correct key to access exclusive content</p>
+        
+        <div class="system-info">
+            <h3>Key System Information</h3>
+            <p>• Keys are managed through our secure system</p>
+            <p>• Click "Get Key" to access the key system</p>
+            <p>• Enter the key exactly as provided</p>
+        </div>
+        
+        <div class="key-info">
+            <h3>Important Information:</h3>
+            <p>• The key is case-sensitive</p>
+            <p>• Copy and paste the key exactly</p>
+            <p>• Each key is unique and single-use</p>
+        </div>
+        
+        <div class="input-group">
+            <label for="keyInput">Access Key:</label>
+            <input type="text" id="keyInput" placeholder="Enter the exact key from the document">
+        </div>
+        
+        <div class="button-group">
+            <button id="validateBtn">
+                <span>Validate Key</span>
+                <div class="loader" id="validateLoader"></div>
+            </button>
+            <button id="getKeyBtn">
+                <span>Get Key</span>
+                <div class="loader" id="getKeyLoader"></div>
+            </button>
+        </div>
+        
+        <div class="error" id="errorMessage">Incorrect key. Please verify and try again.</div>
+        <div class="success" id="successMessage">Valid key! Access granted.</div>
+        
+        <div class="result" id="resultContainer">
+            <h3>✅ Premium Content Unlocked:</h3>
+            <div class="unlocked-content">
+                SECRET CODE - COPY BELOW
+            </div>
+            <div class="code" id="secretContent">
+                AmI0vSF6Ob9cxCVfy3oawSMhzH5ivDVexD10z2B/xq1dxpsLASp1DTwSNW0=
+            </div>
+            <button class="copy-btn" id="copyBtn">
+                📋 Copy to clipboard
+            </button>
+            <div class="copied-message" id="copiedMessage">✅ Text copied successfully!</div>
+        </div>
+        
+        <div class="footer">
+            <span>🔒 Secure key system • Professional integration</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const keyInput = document.getElementById('keyInput');
+            const validateBtn = document.getElementById('validateBtn');
+            const getKeyBtn = document.getElementById('getKeyBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            const resultContainer = document.getElementById('resultContainer');
+            const validateLoader = document.getElementById('validateLoader');
+            const getKeyLoader = document.getElementById('getKeyLoader');
+            const copyBtn = document.getElementById('copyBtn');
+            const copiedMessage = document.getElementById('copiedMessage');
+            const secretContent = document.getElementById('secretContent');
+            
+            // CORRECT KEY
+            const correctKey = "IUfvUYTyuktATYUNIuynotYFUtr65re656IEtFoOIhcSfjGjlJCJYTwQAszEDrtGBuNimOL";
+            
+            validateBtn.addEventListener('click', function() {
+                const enteredKey = keyInput.value.trim();
+                
+                if (!enteredKey) {
+                    showError("Please enter a key");
+                    return;
+                }
+                
+                // Show loader
+                validateLoader.style.display = 'block';
+                validateBtn.disabled = true;
+                
+                // Simulate validation time
+                setTimeout(function() {
+                    validateLoader.style.display = 'none';
+                    validateBtn.disabled = false;
+                    
+                    if (enteredKey === correctKey) {
+                        // Correct key
+                        showSuccess("✅ Valid key! Premium access granted.");
+                        resultContainer.style.display = 'block';
+                        
+                        // Save to localStorage that key was validated
+                        localStorage.setItem('keyValidated', 'true');
+                    } else {
+                        // Incorrect key
+                        showError("❌ Incorrect key. Please verify you copied it exactly from the document.");
+                    }
+                }, 1000);
+            });
+            
+            getKeyBtn.addEventListener('click', function() {
+                // Show loader
+                getKeyLoader.style.display = 'block';
+                getKeyBtn.disabled = true;
+                
+                // Simulate processing time
+                setTimeout(function() {
+                    getKeyLoader.style.display = 'none';
+                    getKeyBtn.disabled = false;
+                    
+                    // Redirect to Google Docs
+                    window.open('https://docs.google.com/document/d/1yHpVrPIChovJce6CfNFPCkSmdB9AT2mzRUu2N1jWF4Y/edit?usp=sharing', '_blank');
+                    
+                    // Show info message
+                    showTemporaryMessage("🔗 Redirecting to key system...", "info");
+                }, 800);
+            });
+            
+            copyBtn.addEventListener('click', function() {
+                const textToCopy = secretContent.textContent;
+                
+                // Use clipboard API
+                navigator.clipboard.writeText(textToCopy).then(function() {
+                    copiedMessage.style.display = 'block';
+                    copyBtn.innerHTML = '✅ Copied!';
+                    copyBtn.style.background = '#27ae60';
+                    
+                    setTimeout(function() {
+                        copiedMessage.style.display = 'none';
+                        copyBtn.innerHTML = '📋 Copy to clipboard';
+                        copyBtn.style.background = '#2d2d2d';
+                    }, 2000);
+                }).catch(function(err) {
+                    console.error('Error copying: ', err);
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = textToCopy;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    copiedMessage.style.display = 'block';
+                    copyBtn.innerHTML = '✅ Copied!';
+                    copyBtn.style.background = '#27ae60';
+                    
+                    setTimeout(function() {
+                        copiedMessage.style.display = 'none';
+                        copyBtn.innerHTML = '📋 Copy to clipboard';
+                        copyBtn.style.background = '#2d2d2d';
+                    }, 2000);
+                });
+            });
+            
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+                successMessage.style.display = 'none';
+                resultContainer.style.display = 'none';
+                
+                // Visual error effect
+                keyInput.style.borderColor = '#e74c3c';
+                keyInput.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    keyInput.style.borderColor = '#ddd';
+                    keyInput.style.animation = '';
+                }, 500);
+            }
+            
+            function showSuccess(message) {
+                successMessage.textContent = message;
+                successMessage.style.display = 'block';
+                errorMessage.style.display = 'none';
+                resultContainer.style.display = 'block';
+                
+                keyInput.style.borderColor = '#27ae60';
+            }
+            
+            function showTemporaryMessage(message, type) {
+                // Create temporary element to show message
+                const tempMsg = document.createElement('div');
+                tempMsg.textContent = message;
+                tempMsg.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: ${type === 'info' ? '#3498db' : '#2ecc71'};
+                    color: white;
+                    padding: 12px 18px;
+                    border-radius: 8px;
+                    z-index: 1000;
+                    animation: fadeIn 0.3s ease;
+                    font-weight: 500;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                `;
+                document.body.appendChild(tempMsg);
+                
+                setTimeout(() => {
+                    tempMsg.style.animation = 'fadeIn 0.3s ease reverse';
+                    setTimeout(() => {
+                        tempMsg.remove();
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Allow validation with Enter key
+            keyInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    validateBtn.click();
+                }
+            });
+            
+            // Clear messages when user starts typing
+            keyInput.addEventListener('input', function() {
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'none';
+                keyInput.style.borderColor = '#ddd';
+            });
+            
+            // Check if key was previously validated
+            if (localStorage.getItem('keyValidated') === 'true') {
+                keyInput.value = correctKey;
+                validateBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
